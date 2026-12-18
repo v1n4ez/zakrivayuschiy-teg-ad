@@ -1,0 +1,42 @@
+/* Все переменные проекта хранятся в этом файле. */
+
+:root {
+  /* Шрифты */
+  --font-main: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-accent: "Press Start 2P", "Courier New", monospace;
+  --font-weight-main: 400;
+  --font-weight-title: 700;
+
+  /* Цвета */
+  --color-surface: #ffffff;
+  --color-main: #000000;
+  --color-background: #e7e7e7;
+  --color-accent: #ff0000;
+  --contour-color: #000000;
+  --animation-fill-color: #ff0000;
+  --stroke-color: #ffffff;
+  --color-button-text: #ffffff;
+  --color-button-surface: #ffffff;
+
+  /* Размеры */
+  --block-width: clamp(291px, calc(100% - 30px), 700px);
+  --card-gap: clamp(20px, 4vw, 50px);
+
+  /* Множественный фоновый градиент страницы */
+  --gradient-background:
+    repeating-linear-gradient(
+      90deg,
+      #d3d3d3 0,
+      #d3d3d3 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      #d3d3d3 0,
+      #d3d3d3 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, #e7e7e7 0.01%, #1a1a1a 100%);
+}

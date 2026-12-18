@@ -1,0 +1,137 @@
+/* Здесь вы напишете таблицы переходов для анимации сердечка.
+Будьте внимательны! Скрипт меняет состояние у элементов с классами card__icon-button и card__like-button,
+а также добавляет элементу с классом like-icon класс is-liked.
+
+Таблицы переходов из макета:
+- контур: по умолчанию 0.1s linear, на ховере — цвет акцент, по клику — красный
+- ядро: 0.3s, задержка 0.03s (на ховере задержка 0s)
+- основная заливка: 0.3s (на ховере — цвет акцент, задержка 0.05s)
+- при is-liked контур становится красным 0.3s с задержкой 0.06s
+- сердце увеличивается по ключевым кадрам, искры проявляются с задержкой
+*/
+
+.like-icon {
+  transform-origin: center;
+  overflow: visible;
+}
+
+.heart {
+  transform-origin: center;
+}
+
+.contour {
+  fill: var(--contour-color);
+  transition: fill 0.1s linear;
+}
+
+.main-body {
+  fill: transparent;
+  transition:
+    fill 0.3s linear,
+    fill 0.3s linear 0.05s;
+}
+
+.core {
+  fill: transparent;
+  transition:
+    fill 0.3s linear,
+    fill 0.3s linear 0.03s;
+}
+
+.sparks {
+  fill: var(--animation-fill-color);
+  opacity: 0;
+  transition: opacity 0.3s ease-in 0.3s;
+}
+
+/* Ховер на кнопку с иконкой */
+
+.card__icon-button:hover .contour,
+.card__icon-button:focus-visible .contour {
+  fill: var(--color-accent);
+}
+
+.card__icon-button:hover .main-body,
+.card__icon-button:focus-visible .main-body {
+  fill: var(--color-accent);
+  transition-delay: 0.05s;
+}
+
+.card__icon-button:hover .core,
+.card__icon-button:focus-visible .core {
+  fill: var(--color-accent);
+  transition-delay: 0s;
+}
+
+/* Зажатие */
+
+.card__icon-button:active .contour {
+  fill: var(--animation-fill-color);
+}
+
+.card__icon-button:active .main-body,
+.card__icon-button:active .core {
+  fill: var(--animation-fill-color);
+  transition-delay: 0s;
+}
+
+/* Состояние лайка */
+
+.like-icon.is-liked .contour {
+  fill: var(--animation-fill-color);
+  transition:
+    fill 0.3s linear,
+    fill 0.3s linear 0.06s;
+}
+
+.like-icon.is-liked .main-body,
+.like-icon.is-liked .core {
+  fill: var(--animation-fill-color);
+  transition-delay: 0s;
+}
+
+.like-icon.is-liked .heart {
+  animation: heart-scale 0.3s ease-in 0.1s;
+}
+
+.like-icon.is-liked .sparks {
+  opacity: 1;
+}
+
+.like-icon.is-liked .contour {
+  animation: none;
+}
+
+@keyframes heart-scale {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.25);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Кнопка Like: фокус и текст */
+
+.card__like-button:focus {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--color-accent);
+}
+
+.card__like-button:focus-visible {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--color-accent);
+}
+
+.footer__button:focus,
+.footer__button:focus-visible,
+.dialog__button:focus,
+.dialog__button:focus-visible {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--color-accent);
+}
